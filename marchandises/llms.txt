@@ -1,9 +1,11 @@
-# Lyon Transport Marchandises - Transport de marchandises a Lyon
+# Lyon Transport Marchandises — Transport de marchandises à Lyon
 
-> Service de transport de marchandises et de livraison a Lyon et dans sa region : transport express, courses, palettes, colis et fret leger.
+> Transporteur Lyon : transport express Lyon, transport urgent, livraison palette Lyon, colis et fret léger, enlèvement marchandises et affrètement en véhicule de moins de 3,5 tonnes.
 
 - Site officiel : https://marchandises.lyon-transport.fr/
-- Telephone : 06 41 92 18 47
-- Zone desservie : Lyon et region lyonnaise, depart Lyon
-- Tarif : 4,50 EUR/km, minimum 49 EUR, hors peage
-- Langue : francais
+- Téléphone : 06 41 92 18 47
+- Zones desservies : Lyon, Villeurbanne, Bron, Vénissieux, Saint-Priest, Caluire-et-Cuire et région lyonnaise, départ Lyon
+- Tarif : 4,50 €/km, minimum 49 € hors péage, devis gratuit
+- Services : transport dédié, courses urgentes, palettes, colis, fret léger, enlèvement marchandises
+- FAQ : devis rapide, enlèvement à l’adresse indiquée, marchandise assurée, paiement espèces ou carte
+- Langue : français
