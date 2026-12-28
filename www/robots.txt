@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vtc.lyon-transport.fr/sitemap.xml
+Sitemap: https://marchandises.lyon-transport.fr/sitemap.xml
+
+
+
