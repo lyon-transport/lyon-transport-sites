@@ -9,3 +9,8 @@
 - Services : trajets urbains, transfert aéroport Lyon Saint-Exupéry, navette aéroport Lyon, gares, entreprises, événements, rendez-vous médicaux
 - FAQ : réservation en ligne ou par téléphone, prix au kilomètre, paiement espèces ou carte, annulation gratuite jusqu’à 2 h avant
 - Langue : français
+
+- Page transfert aéroport : https://vtc.lyon-transport.fr/transfert-aeroport-lyon-saint-exupery/
+- Page chauffeur privé : https://vtc.lyon-transport.fr/chauffeur-prive-lyon/
+
+
