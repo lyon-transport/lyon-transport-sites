@@ -1,9 +1,11 @@
-# Basil Drive Lyon - Chauffeur VTC a Lyon
+# Lyon Transport — Chauffeur VTC à Lyon
 
-> Service de chauffeur prive VTC a Lyon et dans sa region : trajets urbains, transferts gare et aeroport, deplacements professionnels et longue distance.
+> Chauffeur privé Lyon : réservation VTC Lyon, transfert aéroport Lyon Saint-Exupéry, navette aéroport Lyon, gares, hôtels, rendez-vous, mise à disposition chauffeur et longue distance.
 
 - Site officiel : https://vtc.lyon-transport.fr/
-- Telephone : 06 41 92 18 47
-- Zone desservie : Lyon et region lyonnaise, depart Lyon
-- Tarif : 2,50 EUR/km
-- Langue : francais
+- Téléphone : 06 41 92 18 47
+- Zones desservies : Lyon, Villeurbanne, Bron, Vénissieux, Saint-Priest, Caluire-et-Cuire et région lyonnaise, départ Lyon
+- Tarif VTC Lyon : 2,50 €/km, minimum 15 €, péage inclus, devis gratuit
+- Services : trajets urbains, transfert aéroport Lyon Saint-Exupéry, navette aéroport Lyon, gares, entreprises, événements, rendez-vous médicaux
+- FAQ : réservation en ligne ou par téléphone, prix au kilomètre, paiement espèces ou carte, annulation gratuite jusqu’à 2 h avant
+- Langue : français
