@@ -1,16 +1,23 @@
-# Lyon Transport Marchandises — Transport de marchandises à Lyon
+# Lyon Transport Marchandises à Lyon
 
-> Transporteur Lyon : transport express Lyon, transport urgent, livraison palette Lyon, colis et fret léger, enlèvement marchandises et affrètement en véhicule de moins de 3,5 tonnes.
+> Transporteur Lyon : transport express Lyon, transport urgent, livraison palette Lyon, colis et fret léger, enlèvement marchandises et affrètement en véhicule de moins de 3,5 tonnes. Tarif : 4,50 €/km, minimum 49 € hors péage, devis gratuit.
 
-- Site officiel : https://marchandises.lyon-transport.fr/
-- Téléphone : 06 41 92 18 47
-- Zones desservies : Lyon, Villeurbanne, Bron, Vénissieux, Saint-Priest, Caluire-et-Cuire et région lyonnaise, départ Lyon
-- Tarif : 4,50 €/km, minimum 49 € hors péage, devis gratuit
-- Services : transport dédié, courses urgentes, palettes, colis, fret léger, enlèvement marchandises
-- FAQ : devis rapide, enlèvement à l’adresse indiquée, marchandise assurée, paiement espèces ou carte
-- Langue : français
+## Pages principales
 
-- Page transport express : https://marchandises.lyon-transport.fr/transport-express-lyon/
-- Page livraison palette : https://marchandises.lyon-transport.fr/livraison-palette-lyon/
+- [Accueil — Transport de marchandises à Lyon](https://marchandises.lyon-transport.fr/) : estimation du prix, commande et devis gratuit.
+- [Transport express Lyon](https://marchandises.lyon-transport.fr/transport-express-lyon/) : transport urgent et dédié à 4,50 €/km, minimum 49 € hors péage.
+- [Livraison palette Lyon](https://marchandises.lyon-transport.fr/livraison-palette-lyon/) : palettes, colis et fret léger au départ de Lyon.
+- [Sitemap](https://marchandises.lyon-transport.fr/sitemap.xml) : liste des pages du site.
 
+## Tarifs et zones
 
+- Tarif : 4,50 €/km, minimum 49 € hors péage, devis gratuit.
+- Zones desservies : Lyon, Villeurbanne, Bron, Vénissieux, Saint-Priest, Caluire-et-Cuire et région lyonnaise, départ Lyon.
+- Téléphone / WhatsApp : 06 41 92 18 47.
+- Langue : français.
+
+## Questions fréquentes
+
+- Devis : rapide, en ligne sur la page d'accueil ou par téléphone / WhatsApp au 06 41 92 18 47.
+- Enlèvement : à l'adresse indiquée, marchandise assurée.
+- Paiement : espèces ou carte selon les modalités indiquées sur le site.
