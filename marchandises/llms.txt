@@ -9,3 +9,8 @@
 - Services : transport dédié, courses urgentes, palettes, colis, fret léger, enlèvement marchandises
 - FAQ : devis rapide, enlèvement à l’adresse indiquée, marchandise assurée, paiement espèces ou carte
 - Langue : français
+
+- Page transport express : https://marchandises.lyon-transport.fr/transport-express-lyon/
+- Page livraison palette : https://marchandises.lyon-transport.fr/livraison-palette-lyon/
+
+
