@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marchandises.lyon-transport.fr/sitemap.xml
