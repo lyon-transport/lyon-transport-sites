@@ -794,7 +794,7 @@ footer a{color:#fff3c4}
       return;
     }
     elDist.textContent=c.t.km+" km"+(c.facteur===2?" × 2":"");
-    elDuree.textContent="≈ "+duree(c.t.duree);
+    elDuree.textContent="≈ "+(typeof c.t.duree==="number"?(typeof c.t.duree==="number"?(typeof c.t.duree==="number"?duree(c.t.duree):c.t.duree.replace(/^≈\s*/,"")):c.t.duree.replace(/^≈\s*/,"")):c.t.duree.replace(/^≈\s*/,""));
     elAuto.textContent=c.t.autoroute ? "Oui" : "Non";
     elPeage.textContent=(c.t.peage||0)>0 ? euros(c.t.peage)+" en sus, facturé séparément" : "0 €";
     var lignes=
