@@ -333,7 +333,7 @@ footer a{color:#fff3c4}
     <div class="wrap hero-in">
       <p class="surtitre">Chauffeur privé VTC à Lyon — 2,50 €/km</p>
       <h1>Votre trajet, <em>prix connu</em> avant le départ.</h1>
-      <p class="accroche">Aéroport Saint-Exupéry, gares Part-Dieu et Perrache, rendez-vous d'affaires ou soirée : choisissez votre point de départ et votre destination, estimez vous-même le prix à 2,50 €/km — prix net, sans TVA, hors péage, péage facturé séparément — puis commandez en une minute.</p>
+      <p class="accroche">Aéroport Saint-Exupéry, gares Part-Dieu et Perrache, rendez-vous d'affaires ou soirée : saisissez vos adresses exactes de départ et d'arrivée, estimez vous-même le prix à 2,50 €/km — prix net, sans TVA, hors péage, péage facturé séparément — puis commandez en une minute.</p>
       <div class="hero-cta">
         <a class="btn btn-or" href="#reservation">Estimer mon trajet</a>
         <a class="btn btn-contour" href="tel:+33644071440">
@@ -361,25 +361,14 @@ footer a{color:#fff3c4}
           <div class="trajet">
             <div class="champ">
               <label for="depart">Point de départ (A)</label>
-              <select id="depart" name="depart"></select>
+              <input id="depart" name="depart" type="text" placeholder="Adresse exacte de départ" autocomplete="off" list="suggestions-depart" required><datalist id="suggestions-depart"></datalist>
             </div>
             <button type="button" class="inverser" id="inverser" aria-label="Inverser le départ et la destination">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M21 7H8"/><path d="m7 21-4-4 4-4"/><path d="M3 17h13"/></svg>
             </button>
             <div class="champ">
               <label for="arrivee">Destination (B)</label>
-              <select id="arrivee" name="arrivee"></select>
-            </div>
-          </div>
-
-          <div class="grille deux" style="margin-top:16px">
-            <div class="champ">
-              <label for="adresse-depart">Adresse exacte de départ</label>
-              <input type="text" id="adresse-depart" name="adresse-depart" autocomplete="street-address" placeholder="Ex. : 12 rue de la République, Lyon 2e">
-            </div>
-            <div class="champ">
-              <label for="adresse-arrivee">Adresse exacte d'arrivée</label>
-              <input type="text" id="adresse-arrivee" name="adresse-arrivee" placeholder="Ex. : Terminal 1, aéroport Saint-Exupéry">
+              <input id="arrivee" name="arrivee" type="text" placeholder="Adresse exacte d'arrivée" autocomplete="off" list="suggestions-arrivee" required><datalist id="suggestions-arrivee"></datalist>
             </div>
           </div>
 
@@ -766,12 +755,8 @@ footer a{color:#fff3c4}
 
   var selDepart=document.getElementById("depart"),
       selArrivee=document.getElementById("arrivee");
-  LIEUX.forEach(function(l){
-    selDepart.add(new Option(l.nom,l.id));
-    selArrivee.add(new Option(l.nom,l.id));
-  });
-  selDepart.value="lyon";
-  selArrivee.value="aeroport";
+  selDepart.value="";
+  selArrivee.value="";
 
   var champDate=document.getElementById("date");
   var aujourdhui=new Date();
@@ -779,7 +764,7 @@ footer a{color:#fff3c4}
 
   var PRIX_KM = 2.50;   /* tarif unique, prix net sans TVA, hors péage, péage facturé séparément */
   var MINIMUM = 15;     /* minimum par course, en euros */
-  function calculer(a,b,facteur){
+  var dernierCalcul=null,calculEnCours=0,minuteurCalcul=null,coordsCache={};function normaliser(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}function geocoder(adresse){var cle=normaliser(adresse).trim();if(coordsCache[cle])return Promise.resolve(coordsCache[cle]);if(cle.indexOf("exupery")>-1||cle.indexOf("aeroport")>-1){var c=[5.076459,45.718865];coordsCache[cle]=c;return Promise.resolve(c);}return fetch("https://api-adresse.data.gouv.fr/search/?limit=1&autocomplete=0&q="+encodeURIComponent(adresse)).then(function(r){return r.json();}).then(function(d){if(!d.features||!d.features.length)throw new Error("adresse introuvable");var c=d.features[0].geometry.coordinates;coordsCache[cle]=c;return c;});}function peageEstime(a,b){var x=normaliser(a+" "+b);if((x.indexOf("exupery")>-1||x.indexOf("aeroport")>-1)&&(x.indexOf("lyon")>-1||x.indexOf("villeurbanne")>-1||x.indexOf("690")>-1||x.indexOf("691")>-1))return 4.5;return null;}function kmTexte(km){return km.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" km";}function afficherAttente(msg){elRoute.textContent=msg;elDist.textContent="—";elDuree.textContent="—";elAuto.textContent="—";elPeage.textContent="selon itinéraire";elPrix.textContent="— €";elDetail.textContent="2,50 €/km hors péage · péage facturé séparément";}function afficherCalcul(){var c=dernierCalcul;if(!c)return;var f=c.facteur;elRoute.textContent=c.depart+" → "+c.arrivee+(f===2?" (aller-retour)":"");elDist.textContent=kmTexte(c.t.km*f);elDuree.textContent="≈ "+duree(c.t.duree*f);elAuto.textContent="itinéraire routier";elPeage.textContent=c.t.peage===null?"selon itinéraire, en sus":"≈ "+euros(c.t.peage*f)+" en sus";elPrix.textContent=euros(c.total);elDetail.textContent=kmTexte(c.t.km*f)+" × 2,50 €/km hors péage"+(c.minimumApplique?" · minimum de course 15 €":"")+" · péage facturé séparément";}function calculerAdresses(){var a=selDepart.value.trim(),b=selArrivee.value.trim();var facteur=parseInt(document.getElementById("type-trajet").value,10)||1;if(a.length<4||b.length<4){dernierCalcul=null;afficherAttente("Saisissez vos deux adresses exactes");return;}afficherAttente("Calcul de l'itinéraire…");elRoute.textContent=a+" → "+b;var id=++calculEnCours;clearTimeout(minuteurCalcul);minuteurCalcul=setTimeout(function(){Promise.all([geocoder(a),geocoder(b)]).then(function(cs){return fetch("https://router.project-osrm.org/route/v1/driving/"+cs[0][0]+","+cs[0][1]+";"+cs[1][0]+","+cs[1][1]+"?overview=false").then(function(r){return r.json();});}).then(function(d){if(id!==calculEnCours)return;if(!d.routes||!d.routes.length)throw new Error("itinéraire introuvable");var km=Math.round(d.routes[0].distance/100)/10;var brut=km*PRIX_KM;var base=Math.max(MINIMUM,brut);dernierCalcul={t:{km:km,duree:Math.round(d.routes[0].duration/60),autoroute:null,peage:peageEstime(a,b)},facteur:facteur,brut:brut,base:base,total:base*facteur,minimumApplique:brut<MINIMUM,depart:a,arrivee:b};afficherCalcul();}).catch(function(){if(id!==calculEnCours)return;dernierCalcul=null;afficherAttente("Adresse ou itinéraire introuvable — précisez l'adresse (rue, ville, code postal)");});},500);}function suggerer(champ,listeId){var q=champ.value.trim();if(q.length<3)return;fetch("https://api-adresse.data.gouv.fr/search/?limit=5&autocomplete=1&q="+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){var liste=document.getElementById(listeId);liste.innerHTML="";var nq=normaliser(q);if(nq.indexOf("aero")>-1||nq.indexOf("exup")>-1){var o=document.createElement("option");o.value="Aéroport Lyon Saint-Exupéry, 69125 Colombier-Saugnieu";liste.appendChild(o);}(d.features||[]).forEach(function(f){coordsCache[normaliser(f.properties.label)]=f.geometry.coordinates;var o=document.createElement("option");o.value=f.properties.label;liste.appendChild(o);});}).catch(function(){});}function calculer(a,b,facteur){if(!dernierCalcul||dernierCalcul.depart!==a||dernierCalcul.arrivee!==b)return null;if(facteur===undefined)facteur=parseInt(document.getElementById("type-trajet").value,10)||1;var c=dernierCalcul;return{t:c.t,facteur:facteur,brut:c.brut,base:c.base,total:c.base*facteur,minimumApplique:c.minimumApplique,depart:a,arrivee:b};}function calculerAncien(a,b,facteur){
     var t=trajet(a,b); if(!t) return null;
     if(facteur===undefined){
       facteur=parseInt(document.getElementById("type-trajet").value,10)||1;
@@ -798,23 +783,23 @@ footer a{color:#fff3c4}
       elDetail=document.getElementById("detail-prix"),
       elPrix=document.getElementById("prix-total");
 
-  function maj(){
+  function maj(){calculerAdresses();return;
     var a=selDepart.value, b=selArrivee.value;
     var c=calculer(a,b);
-    elRoute.textContent=NOM[a]+" → "+NOM[b]+(c&&c.facteur===2?" (aller-retour)":"");
+    elRoute.textContent=a+" → "+b+(c&&c.facteur===2?" (aller-retour)":"");
     if(!c){
       elDist.textContent=elDuree.textContent=elAuto.textContent=elPeage.textContent="—";
-      elDetail.innerHTML="<div><span>Choisissez deux lieux différents.</span></div>";
+      elDetail.innerHTML="<div><span>Choisissez vos deux adresses exactes (et attendre le calcul du prix).</span></div>";
       elPrix.textContent="—";
       return;
     }
     elDist.textContent=c.t.km+" km"+(c.facteur===2?" × 2":"");
     elDuree.textContent="≈ "+duree(c.t.min);
     elAuto.textContent=c.t.autoroute ? "Oui" : "Non";
-    elPeage.textContent=c.t.peage>0 ? euros(c.t.peage)+" en sus, facturé séparément" : "0 €";
+    elPeage.textContent=(c.t.peage||0)>0 ? euros(c.t.peage)+" en sus, facturé séparément" : "0 €";
     var lignes=
       "<div><span>"+c.t.km+" km × 2,50 €/km</span><span>"+euros(c.brut)+"</span></div>"+
-      "<div><span>Péage autoroute</span><span>"+(c.t.peage>0?"en sus, facturé séparément ("+euros(c.t.peage)+")":"aucun")+"</span></div>";
+      "<div><span>Péage autoroute</span><span>"+((c.t.peage||0)>0?"en sus, facturé séparément ("+euros(c.t.peage)+")":"aucun")+"</span></div>";
     if(c.minimumApplique){
       lignes+="<div><span>Minimum par course</span><span>"+euros(MINIMUM)+"</span></div>";
     }
@@ -848,7 +833,7 @@ footer a{color:#fff3c4}
   }
 
   function charger(a,b){
-    selDepart.value=a; selArrivee.value=b; maj();
+    selDepart.value=NOM[a]||a; selArrivee.value=NOM[b]||b; maj();
     document.getElementById("reservation").scrollIntoView({behavior:"smooth",block:"start"});
   }
   document.querySelectorAll(".lien-preset").forEach(function(btn){
@@ -862,7 +847,7 @@ footer a{color:#fff3c4}
     document.getElementById(id).addEventListener("input",maj);
   });
 
-  /* Numéro de demande unique, joint à la commande */
+  selDepart.addEventListener("input",function(){suggerer(selDepart,"suggestions-depart");});selArrivee.addEventListener("input",function(){suggerer(selArrivee,"suggestions-arrivee");});/* Numéro de demande unique, joint à la commande */
   var numeroDemande=(function(){
     var d=new Date();
     function p2(n){ return (n<10?"0":"")+n; }
@@ -884,13 +869,13 @@ footer a{color:#fff3c4}
         email=document.getElementById("email").value.trim(),
         facture=document.getElementById("facture").value,
         siege=document.getElementById("siege-enfant").value,
-        adrDepart=document.getElementById("adresse-depart").value.trim(),
-        adrArrivee=document.getElementById("adresse-arrivee").value.trim(),
+        adrDepart=document.getElementById("depart").value.trim(),
+        adrArrivee=document.getElementById("arrivee").value.trim(),
         passagers=document.getElementById("passagers").value,
         bagages=document.getElementById("bagages").value,
         precisions=document.getElementById("precisions").value.trim();
     var manquants=[];
-    if(!c) manquants.push("deux lieux différents");
+    if(!c) manquants.push("vos deux adresses exactes (et attendre le calcul du prix)");
     if(!date) manquants.push("la date");
     if(!heure) manquants.push("l'heure");
     if(date&&heure&&new Date(date+"T"+heure)<new Date()){
@@ -910,8 +895,8 @@ footer a{color:#fff3c4}
       "Bonjour Lyon Transport, je souhaite commander un trajet VTC.",
       "N° de demande : "+numeroDemande,
       "",
-      "Départ : "+NOM[a]+(adrDepart?" — "+adrDepart:""),
-      "Destination : "+NOM[b]+(adrArrivee?" — "+adrArrivee:""),
+      "Départ : "+a+(adrDepart?" — "+adrDepart:""),
+      "Destination : "+b+(adrArrivee?" — "+adrArrivee:""),
       "Type de trajet : "+(c.facteur===2?"aller-retour":"aller simple"),
       "Date : "+dateFr+" à "+heure.replace(":","h"),
       "Passagers : "+passagers+" · Bagages : "+bagages+" · Siège enfant : "+siege,
