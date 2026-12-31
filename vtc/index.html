@@ -794,7 +794,7 @@ footer a{color:#fff3c4}
       return;
     }
     elDist.textContent=c.t.km+" km"+(c.facteur===2?" × 2":"");
-    elDuree.textContent="≈ "+duree(c.t.min);
+    elDuree.textContent="≈ "+duree(c.t.duree);
     elAuto.textContent=c.t.autoroute ? "Oui" : "Non";
     elPeage.textContent=(c.t.peage||0)>0 ? euros(c.t.peage)+" en sus, facturé séparément" : "0 €";
     var lignes=
@@ -895,13 +895,13 @@ footer a{color:#fff3c4}
       "Bonjour Lyon Transport, je souhaite commander un trajet VTC.",
       "N° de demande : "+numeroDemande,
       "",
-      "Départ : "+a+(adrDepart?" — "+adrDepart:""),
-      "Destination : "+b+(adrArrivee?" — "+adrArrivee:""),
+      "Départ : "+a+(adrDepart&&adrDepart!==a?" — "+adrDepart:""),
+      "Destination : "+b+(adrArrivee&&adrArrivee!==b?" — "+adrArrivee:""),
       "Type de trajet : "+(c.facteur===2?"aller-retour":"aller simple"),
       "Date : "+dateFr+" à "+heure.replace(":","h"),
       "Passagers : "+passagers+" · Bagages : "+bagages+" · Siège enfant : "+siege,
       sansPrix?"Distance et prix : à confirmer par le chauffeur (2,50 €/km, hors péage, péage facturé séparément)":"Distance estimée : "+c.t.km+" km"+(c.facteur===2?" × 2":"")+" (≈ "+duree(c.t.min)+" l'aller)",
-      sansPrix?"Péage : facturé séparément en sus":"Autoroute : "+(c.t.autoroute?"oui":"non")+" · Péage estimé : "+euros(c.t.peage)+" (en sus, facturé séparément)",
+      sansPrix?"Péage : facturé séparément en sus":"Autoroute : "+((c.t.autoroute||c.t.peage>0)?"oui":"non")+" · Péage estimé : "+euros(c.t.peage)+" (en sus, facturé séparément)",
       sansPrix?"Prix net hors péage : à confirmer (2,50 €/km, hors péage, péage facturé séparément, TVA non applicable art. 293 B du CGI)":"Prix net estimé hors péage : "+euros(c.total)+" (2,50 €/km, hors péage, péage facturé séparément, TVA non applicable art. 293 B du CGI)",
       "Facture : "+(facture==="Oui"?"oui, à envoyer à "+email:"non"),
       "Nom : "+nom,
