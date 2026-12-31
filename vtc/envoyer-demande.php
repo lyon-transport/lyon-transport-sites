@@ -17,7 +17,7 @@ if (!preg_match('/^VTC-\d{8}-\d{4}$/', $numero) || $texte === '' || $nom === '' 
   http_response_code(422); echo json_encode(['ok'=>false,'erreur'=>'Nom, téléphone ou e-mail invalide']); exit;
 }
 $destinataire = 'basseler2001@yahoo.com';
-$expediteur = 'no-reply@lyon-transport.fr';
+$expediteur = 'contact@lyon-transport.fr';
 $sujet = 'Demande VTC ' . $numero;
 $entetes = "From: Lyon Transport VTC <" . $expediteur . ">\r\n";
 if ($email !== '') $entetes .= 'Reply-To: ' . $email . "\r\n";
