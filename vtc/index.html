@@ -560,7 +560,7 @@ footer a{color:#fff3c4}
           <li>Lyon centre</li><li>Villeurbanne</li><li>Gare Part-Dieu</li><li>Gare Perrache</li>
           <li>Aéroport Saint-Exupéry</li><li>Bron</li><li>Décines-Charpieu</li><li>Saint-Priest</li><li>Vénissieux</li><li>Caluire-et-Cuire</li><li>Écully</li><li>Meyzieu</li><li>Tarare</li><li>Roanne</li>
         </ul>
-        <p style="color:var(--gris);font-size:.94rem">Votre adresse n'est pas dans la liste ? Choisissez le lieu le plus proche pour estimer le prix, puis écrivez vos adresses exactes de départ et d'arrivée dans le formulaire : le prix définitif vous sera confirmé avant le départ.</p>
+        <p style="color:var(--gris);font-size:.94rem">Votre adresse n'est pas dans la liste ? Saisissez vos adresses exactes de départ et d'arrivée dans le formulaire, le prix se calcule à côté, puis écrivez vos adresses exactes de départ et d'arrivée dans le formulaire : le prix définitif vous sera confirmé avant le départ.</p>
       </div>
     </div>
   </section>
@@ -783,7 +783,7 @@ footer a{color:#fff3c4}
       elDetail=document.getElementById("detail-prix"),
       elPrix=document.getElementById("prix-total");
 
-  function maj(){calculerAdresses();return;
+  function maj(){calculerAdresses();majExemples();return;
     var a=selDepart.value, b=selArrivee.value;
     var c=calculer(a,b);
     elRoute.textContent=a+" → "+b+(c&&c.facteur===2?" (aller-retour)":"");
@@ -821,7 +821,7 @@ footer a{color:#fff3c4}
   function majExemples(){
     elExemples.innerHTML="";
     EXEMPLES.forEach(function(p){
-      var c=calculer(p[0],p[1],1); if(!c) return;
+      var c=calculerAncien(p[0],p[1],1); if(!c) return;
       var btn=document.createElement("button");
       btn.type="button"; btn.className="exemple";
       btn.innerHTML='<span class="traj"><b>'+NOM[p[0]]+" → "+NOM[p[1]]+'</b><span>'+
