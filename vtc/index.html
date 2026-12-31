@@ -860,8 +860,8 @@ footer a{color:#fff3c4}
   var elErreur=document.getElementById("erreur"),
       elConfirmation=document.getElementById("confirmation");
 
-  function construireDemande(){
-    var a=selDepart.value, b=selArrivee.value, c=calculer(a,b);
+  async function attendreCalcul(){var a=selDepart.value.trim(),b=selArrivee.value.trim();if(!a||!b||calculer(a,b))return;calculerAdresses();for(var i=0;i<60;i++){await new Promise(function(r){setTimeout(r,100);});if(calculer(selDepart.value.trim(),selArrivee.value.trim()))return;}}function construireDemande(){
+    var a=selDepart.value.trim(), b=selArrivee.value.trim(), c=calculer(a,b);
     var date=document.getElementById("date").value,
         heure=document.getElementById("heure").value,
         nom=document.getElementById("nom").value.trim(),
@@ -875,14 +875,14 @@ footer a{color:#fff3c4}
         bagages=document.getElementById("bagages").value,
         precisions=document.getElementById("precisions").value.trim();
     var manquants=[];
-    if(!c) manquants.push("vos deux adresses exactes (et attendre le calcul du prix)");
+    if(!a||!b) manquants.push("vos deux adresses exactes"); var sansPrix=!c; if(sansPrix) c={facteur:parseInt(document.getElementById("type-trajet").value,10)||1,t:{km:"à confirmer",min:0,autoroute:false,peage:0},total:0};
     if(!date) manquants.push("la date");
     if(!heure) manquants.push("l'heure");
     if(date&&heure&&new Date(date+"T"+heure)<new Date()){
       manquants.push("une date et une heure à venir");
     }
     if(!nom) manquants.push("votre nom");
-    if(tel.replace(/\D/g,"").length<8) manquants.push("un téléphone valide");
+    if(!/^(?:\+33|0033|0)[1-9]\d{8}$/.test(tel.replace(/[\s.\-()]/g,""))) manquants.push("un téléphone valide");
     if(facture==="Oui"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
       manquants.push("un e-mail valide pour la facture");
     }
@@ -900,9 +900,9 @@ footer a{color:#fff3c4}
       "Type de trajet : "+(c.facteur===2?"aller-retour":"aller simple"),
       "Date : "+dateFr+" à "+heure.replace(":","h"),
       "Passagers : "+passagers+" · Bagages : "+bagages+" · Siège enfant : "+siege,
-      "Distance estimée : "+c.t.km+" km"+(c.facteur===2?" × 2":"")+" (≈ "+duree(c.t.min)+" l'aller)",
-      "Autoroute : "+(c.t.autoroute?"oui":"non")+" · Péage estimé : "+euros(c.t.peage)+" (en sus, facturé séparément)",
-      "Prix net estimé hors péage : "+euros(c.total)+" (2,50 €/km, hors péage, péage facturé séparément, TVA non applicable art. 293 B du CGI)",
+      sansPrix?"Distance et prix : à confirmer par le chauffeur (2,50 €/km, hors péage, péage facturé séparément)":"Distance estimée : "+c.t.km+" km"+(c.facteur===2?" × 2":"")+" (≈ "+duree(c.t.min)+" l'aller)",
+      sansPrix?"Péage : facturé séparément en sus":"Autoroute : "+(c.t.autoroute?"oui":"non")+" · Péage estimé : "+euros(c.t.peage)+" (en sus, facturé séparément)",
+      sansPrix?"Prix net hors péage : à confirmer (2,50 €/km, hors péage, péage facturé séparément, TVA non applicable art. 293 B du CGI)":"Prix net estimé hors péage : "+euros(c.total)+" (2,50 €/km, hors péage, péage facturé séparément, TVA non applicable art. 293 B du CGI)",
       "Facture : "+(facture==="Oui"?"oui, à envoyer à "+email:"non"),
       "Nom : "+nom,
       "Téléphone : "+tel
@@ -925,17 +925,17 @@ footer a{color:#fff3c4}
     elConfirmation.classList.add("visible");
   }
 
-  document.getElementById("envoyer-wa").addEventListener("click",function(){
+  document.getElementById("envoyer-wa").addEventListener("click",async function(){await attendreCalcul();
     var d=construireDemande();
     if(d.erreur){ afficherErreur(d.erreur); return; }
     afficherConfirmation("Votre commande n° "+numeroDemande+" est prête : WhatsApp s'ouvre avec le message déjà rempli, il ne reste qu'à l'envoyer. Gardez ce numéro pour toute modification ou demande de facture.");
     window.open("https://wa.me/33644071440?text="+encodeURIComponent(d.texte),"_blank","noopener");
   });
 
-  document.getElementById("copier-demande").addEventListener("click",function(){
+  document.getElementById("envoyer-email").addEventListener("click",async function(){await attendreCalcul();var d=construireDemande();if(d.erreur){afficherErreur(d.erreur);return;}afficherConfirmation("Envoi de votre demande n° "+numeroDemande+" par e-mail…");try{var r=await fetch("envoyer-demande.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({numero:numeroDemande,texte:d.texte,nom:document.getElementById("nom").value.trim(),telephone:document.getElementById("telephone").value.trim(),email:document.getElementById("email").value.trim()})});var j=await r.json().catch(function(){return{};});if(!r.ok||!j.ok)throw new Error(j.erreur||"envoi impossible");afficherConfirmation("Votre demande n° "+numeroDemande+" a été envoyée par e-mail au chauffeur."+(j.confirmation?" Une confirmation vous a été envoyée à "+document.getElementById("email").value.trim()+".":""));}catch(e){elConfirmation.innerHTML="L'envoi automatique a échoué. <a href=\"mailto:basseler2001@yahoo.com?subject="+encodeURIComponent("Demande VTC "+numeroDemande)+"&body="+encodeURIComponent(d.texte)+"\">Cliquez ici pour l'envoyer depuis votre messagerie</a>.";elConfirmation.classList.add("visible");}});document.getElementById("copier-demande").addEventListener("click",async function(){await attendreCalcul();
     var d=construireDemande();
     if(d.erreur){ afficherErreur(d.erreur); return; }
-    function ok(){
+    var conf={set textContent(v){afficherErreur(v);}};function ok(){
       afficherConfirmation("Votre demande n° "+numeroDemande+" est copiée : vous pouvez la coller dans WhatsApp, un SMS ou un e-mail.");
     }
     if(navigator.clipboard&&navigator.clipboard.writeText){
