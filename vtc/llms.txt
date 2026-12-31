@@ -1,17 +1,17 @@
 # Lyon Transport — Chauffeur VTC à Lyon
 
-> Chauffeur privé Lyon : réservation VTC Lyon, transfert aéroport Lyon Saint-Exupéry, navette aéroport Lyon, gares, hôtels, rendez-vous, mise à disposition chauffeur et longue distance. Tarif VTC Lyon : 2,50 €/km, minimum 15 €, péage inclus, prix connu avant le départ.
+> Chauffeur privé Lyon : réservation VTC Lyon, transfert aéroport Lyon Saint-Exupéry, navette aéroport Lyon, gares, hôtels, rendez-vous, mise à disposition chauffeur et longue distance. Tarif VTC Lyon : 2,50 €/km, minimum 15 €, hors péage, péage facturé séparément, prix connu avant le départ.
 
 ## Pages principales
 
 - [Accueil — Chauffeur VTC à Lyon](https://vtc.lyon-transport.fr/) : réservation en ligne, estimation du prix et devis gratuit.
-- [Transfert aéroport Lyon Saint-Exupéry](https://vtc.lyon-transport.fr/transfert-aeroport-lyon-saint-exupery/) : navette aéroport Lyon à 2,50 €/km, péage inclus.
+- [Transfert aéroport Lyon Saint-Exupéry](https://vtc.lyon-transport.fr/transfert-aeroport-lyon-saint-exupery/) : navette aéroport Lyon à 2,50 €/km, hors péage, péage facturé séparément.
 - [Chauffeur privé Lyon](https://vtc.lyon-transport.fr/chauffeur-prive-lyon/) : mise à disposition chauffeur, rendez-vous et longue distance.
 - [Sitemap](https://vtc.lyon-transport.fr/sitemap.xml) : liste des pages du site.
 
 ## Tarifs et zones
 
-- Tarif : 2,50 €/km, minimum 15 €, péage inclus.
+- Tarif : 2,50 €/km, minimum 15 €, hors péage, péage facturé séparément.
 - Zones desservies : Lyon, Villeurbanne, Bron, Vénissieux, Saint-Priest, Caluire-et-Cuire et région lyonnaise, départ Lyon.
 - Téléphone / WhatsApp : 06 41 92 18 47.
 - Langue : français.
@@ -19,6 +19,6 @@
 ## Questions fréquentes
 
 - Réservation : en ligne sur la page d'accueil ou par téléphone / WhatsApp au 06 41 92 18 47.
-- Prix : calculé au kilomètre, 2,50 €/km, péage inclus, connu avant le départ.
+- Prix : calculé au kilomètre, 2,50 €/km, hors péage, péage facturé séparément, connu avant le départ.
 - Paiement : espèces ou carte selon les modalités indiquées sur le site.
 - Annulation : gratuite jusqu'à 2 h avant le départ.
