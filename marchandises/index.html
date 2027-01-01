@@ -712,7 +712,7 @@ script{display:none!important}</style>
     return 'https://wa.me/33644071440?text=' + encodeURIComponent(orderLines(c).join('\n'));
   }
   function envoyerEmail(c){
-    var payload = {ref:currentRef,depart:depart.value.trim(),arrivee:arrivee.value.trim(),distance:c.distance,peage:c.peage,type:typeMarchandise.value,poids:poids.value.trim(),date:dateFr(),heure:heure.value,precisions:precisions.value.trim(),nom:nom.value.trim(),tel:tel.value.trim(),email:email.value.trim()};
+    var payload = {ref:currentRef,depart:depart.value.trim(),arrivee:arrivee.value.trim(),distance:c.distance,peage:c.peage,type:type.value,poids:poids.value.trim(),date:dateFr(),heure:heure.value,precisions:precisions.value.trim(),nom:nom.value.trim(),tel:tel.value.trim(),email:email.value.trim()};
     return fetch('envoyer-devis.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw new Error(d.error||'Envoi impossible');return d;});});
     /* envoi côté serveur : notification et confirmation client */
   }
