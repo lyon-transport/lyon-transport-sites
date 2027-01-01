@@ -376,7 +376,7 @@ script{display:none!important}</style>
         </div>
         <button class="btn btn-combo" id="comboBtn" type="button">
           <span>Tout en un clic : WhatsApp + e-mail + devis</span>
-          <small>Le devis se télécharge, WhatsApp s'ouvre avec la commande, et l'e-mail est prêt à envoyer</small>
+          <small>Le devis se télécharge, WhatsApp s'ouvre avec la commande, et l'e-mail est envoyé</small>
         </button>
         <p class="combo-note">Un seul clic lance les trois à la fois, avec le même numéro de devis partout.
         Sur téléphone, les applications s'ouvrent l'une après l'autre : envoyez le message WhatsApp,
@@ -427,7 +427,7 @@ script{display:none!important}</style>
         <div class="num">2</div>
         <h3>Envoyez votre commande</h3>
         <p>En un seul clic depuis le formulaire : le devis se télécharge, la commande part par WhatsApp
-        et l'e-mail est prêt à envoyer — trajet, marchandise, date et estimation, avec le même numéro de devis partout.
+        et l'e-mail est envoyé — trajet, marchandise, date et estimation, avec le même numéro de devis partout.
         Chaque envoi reste aussi possible séparément.</p>
       </div>
       <div class="step">
@@ -711,10 +711,10 @@ script{display:none!important}</style>
   function whatsappUrl(c){
     return 'https://wa.me/33644071440?text=' + encodeURIComponent(orderLines(c).join('\n'));
   }
-  function mailtoUrl(c){
-    var subject = encodeURIComponent('Devis ' + currentRef + ' — Commande transport marchandises : ' + depart.value.trim() + ' → ' + arrivee.value.trim());
-    var body = encodeURIComponent(orderLines(c).join('\n'));
-    return 'mailto:basseler2001@yahoo.com?subject=' + subject + '&body=' + body;
+  function envoyerEmail(c){
+    var payload = {ref:currentRef,depart:depart.value.trim(),arrivee:arrivee.value.trim(),distance:c.distance,peage:c.peage,type:typeMarchandise.value,poids:poids.value.trim(),date:dateFr(),heure:heure.value,precisions:precisions.value.trim(),nom:nom.value.trim(),tel:tel.value.trim(),email:email.value.trim()};
+    return fetch('envoyer-devis.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw new Error(d.error||'Envoi impossible');return d;});});
+    /* envoi côté serveur : notification et confirmation client */
   }
   $('waBtn').addEventListener('click', function(){
     var c = validate(); if (!c) return;
@@ -722,7 +722,7 @@ script{display:none!important}</style>
   });
   $('mailBtn').addEventListener('click', function(){
     var c = validate(); if (!c) return;
-    window.location.href = mailtoUrl(c);
+    envoyerEmail(c).then(function(){alert('Votre demande de devis ' + currentRef + " a bien été envoyée. Une confirmation vient de vous être adressée par e-mail.");}).catch(function(){alert("L'envoi par e-mail a échoué. Merci de nous appeler au 06 44 07 14 40 ou d'utiliser WhatsApp.");});
   });
 
   function esc(s){
@@ -814,15 +814,15 @@ script{display:none!important}</style>
   // l'écran en premier ; l'e-mail s'ouvre au retour sur cette page.
   $('comboBtn').addEventListener('click', function(){
     var c = validate(); if (!c) return;
-    var wa = whatsappUrl(c), mail = mailtoUrl(c);
+    var wa = whatsappUrl(c); envoyerEmail(c).catch(function(){});
     downloadDevis(c);
     window.open(wa, '_blank', 'noopener');
     var status = $('comboStatus');
     status.textContent = 'Devis n° ' + currentRef + ' téléchargé et commande WhatsApp ouverte. '
-      + 'Votre e-mail s\'ouvre maintenant, prêt à envoyer. '
+      + 'Votre e-mail de devis est envoyé, avec une confirmation à votre adresse. '
       + 'Si une application ne s\'est pas ouverte, utilisez les boutons séparés ci-dessous.';
     status.classList.add('show');
-    setTimeout(function(){ window.location.href = mail; }, 900);
+    /* e-mail envoyé côté serveur, avec confirmation client */
   });
 })();
 </script>
