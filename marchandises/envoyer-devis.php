@@ -16,7 +16,7 @@ $peage=isset($in['peage'])&&is_numeric($in['peage'])&&(float)$in['peage']>0?(flo
 if($depart===''||$arrivee===''||$nom===''||$tel===''||$distance===null||$distance<=0||!filter_var($email,FILTER_VALIDATE_EMAIL)){
   http_response_code(422); echo json_encode(['ok'=>false,'error'=>'Informations incomplètes']); exit;
 }
-$transport=max(49,$distance*4.50); $total=$transport+($peage??0);
+$transport=$distance<=15?49:($distance<=50?49+($distance-15)*2.20:($distance<=150?126+($distance-50)*1.60:286+($distance-150)*1.20)); $total=$transport+($peage??0);
 $distTxt=rtrim(rtrim(number_format($distance,1,',',' '),'0'),',').' km';
 $peageTxt=$peage===null?'En supplément, à confirmer (hors péage)':eur($peage);
 $totalTxt=eur($total).($peage===null?' hors péage':' péage compris');
@@ -25,7 +25,7 @@ $rows=[
  ['Enlèvement',$depart],['Livraison',$arrivee],['Distance estimée',$distTxt],
  ['Type de marchandise',$type!==''?$type:'À préciser'],['Poids / volume',$poids!==''?$poids:'À préciser'],
  ['Date souhaitée',$date!==''?$date:'À préciser'],['Heure souhaitée',$heure!==''?$heure:'À préciser'],
- ['Tarif','4,50 €/km hors péage (minimum de course : 49,00 €)'],
+ ['Tarif','Grille dégressive hors péage : 49 € jusqu’à 15 km, puis 2,20 €/km de 15 à 50 km, 1,60 €/km de 50 à 150 km, 1,20 €/km au-delà de 150 km'],
  ['Transport',eur($transport)],['Péage',$peageTxt],['Total estimé',$totalTxt],
 ];
 if($precisions!=='') $rows[]=['Précisions',$precisions];
@@ -43,11 +43,11 @@ function buildMail($title,$intro,$rows,$ref){
   .'<tr><td style="padding:26px"><h1 style="color:#fff;font-size:21px;margin:0 0 12px">'.h($title).'</h1>'
   .'<p style="color:#ddd;line-height:1.6;margin:0 0 18px">'.h($intro).'</p>'
   .'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #333;border-radius:10px;overflow:hidden;background:#0d0d0d">'.$trs.'</table>'
-  .'<p style="color:#bbb;line-height:1.6;margin:18px 0 0">Tarif : 4,50 €/km hors péage. TVA non applicable, art. 293 B du CGI (auto-entrepreneur). Le montant du péage, lorsqu\'il n\'est pas indiqué, sera confirmé avant la course.</p>'
+  .'<p style="color:#bbb;line-height:1.6;margin:18px 0 0">Tarif dégressif hors péage : 49 € jusqu’à 15 km, puis 2,20 €/km de 15 à 50 km, 1,60 €/km de 50 à 150 km, 1,20 €/km au-delà de 150 km. TVA non applicable, art. 293 B du CGI (auto-entrepreneur). Le montant du péage, lorsqu\'il n\'est pas indiqué, sera confirmé avant la course.</p>'
   .'<p style="color:#ddd;line-height:1.6">Pour toute question, contactez Lyon Transport Marchandises au <a href="tel:+33644071440" style="color:#d4af37">06 44 07 14 40</a> ou à <a href="mailto:contact@lyon-transport.fr" style="color:#d4af37">contact@lyon-transport.fr</a>.</p>'
   .'</td></tr><tr><td style="padding:18px 26px;background:#0d0d0d;border-top:1px solid #d4af37;color:#999;font-size:13px;text-align:center">Lyon Transport Marchandises — Référence '.h($ref).' — <a href="https://marchandises.lyon-transport.fr/" style="color:#d4af37">marchandises.lyon-transport.fr</a></td></tr>'
   .'</table></td></tr></table></body></html>';
-  $txt.="\nTarif : 4,50 €/km hors péage.\nTVA non applicable, art. 293 B du CGI (auto-entrepreneur).\n\nLyon Transport Marchandises\n06 44 07 14 40\ncontact@lyon-transport.fr\nhttps://marchandises.lyon-transport.fr/\n";
+  $txt.="\nTarif dégressif hors péage : 49 € jusqu’à 15 km, puis 2,20 €/km de 15 à 50 km, 1,60 €/km de 50 à 150 km, 1,20 €/km au-delà de 150 km.\nTVA non applicable, art. 293 B du CGI (auto-entrepreneur).\n\nLyon Transport Marchandises\n06 44 07 14 40\ncontact@lyon-transport.fr\nhttps://marchandises.lyon-transport.fr/\n";
   return [$html,$txt];
 }
 function sendMail($to,$subject,$html,$txt,$replyTo,$replyName){
