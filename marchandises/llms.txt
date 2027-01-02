@@ -1,17 +1,17 @@
 # Lyon Transport Marchandises à Lyon
 
-> Transporteur Lyon : transport express Lyon, transport urgent, livraison palette Lyon, colis et fret léger, enlèvement marchandises et affrètement en véhicule de moins de 3,5 tonnes. Tarif : 4,50 €/km, minimum 49 € hors péage, devis gratuit.
+> Transporteur Lyon : transport express Lyon, transport urgent, livraison palette Lyon, colis et fret léger, enlèvement marchandises et affrètement en véhicule de moins de 3,5 tonnes. Grille dégressive hors péage : 49 € jusqu’à 15 km, puis 2,20 €/km de 15 à 50 km, 1,60 €/km de 50 à 150 km, 1,20 €/km au-delà de 150 km, devis gratuit.
 
 ## Pages principales
 
 - [Accueil — Transport de marchandises à Lyon](https://marchandises.lyon-transport.fr/) : estimation du prix, commande et devis gratuit.
-- [Transport express Lyon](https://marchandises.lyon-transport.fr/transport-express-lyon/) : transport urgent et dédié à 4,50 €/km, minimum 49 € hors péage.
+- [Transport express Lyon](https://marchandises.lyon-transport.fr/transport-express-lyon/) : transport urgent et dédié, grille dégressive hors péage dès 49 €.
 - [Livraison palette Lyon](https://marchandises.lyon-transport.fr/livraison-palette-lyon/) : palettes, colis et fret léger au départ de Lyon.
 - [Sitemap](https://marchandises.lyon-transport.fr/sitemap.xml) : liste des pages du site.
 
 ## Tarifs et zones
 
-- Tarif : 4,50 €/km, minimum 49 € hors péage, devis gratuit.
+- Grille dégressive hors péage : 49 € jusqu’à 15 km, puis 2,20 €/km de 15 à 50 km, 1,60 €/km de 50 à 150 km, 1,20 €/km au-delà de 150 km, devis gratuit.
 - Zones desservies : Lyon, Villeurbanne, Bron, Vénissieux, Saint-Priest, Caluire-et-Cuire et région lyonnaise, départ Lyon.
 - Téléphone / WhatsApp : 06 41 92 18 47.
 - Langue : français.
